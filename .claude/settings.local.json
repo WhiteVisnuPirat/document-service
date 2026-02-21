@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(export JAVA_HOME=\"/c/Program Files/Eclipse Adoptium/jdk-17.0.13.11-hotspot\")",
+      "Bash(export PATH=\"/c/Program Files/apache-maven-3.9.0/bin:$PATH\":*)",
+      "Bash(mvn clean compile:*)",
+      "Bash(mvn clean test:*)",
+      "Bash(docker compose:*)"
+    ]
+  }
+}

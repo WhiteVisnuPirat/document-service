@@ -1,0 +1,44 @@
+spring:
+  application:
+    name: document-service
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/documents
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 20
+      connection-timeout: 30000
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        jdbc:
+          batch_size: 20
+    open-in-view: false
+
+  liquibase:
+    change-log: classpath:db/changelog/changelog.xml
+    enabled: true
+
+server:
+  port: 8080
+
+app:
+  batch-size: 100
+  submit-interval-ms: 60000
+  approve-interval-ms: 60000
+
+logging:
+  level:
+    com.itq: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+    org.springframework.scheduling: INFO
+    liquibase: INFO

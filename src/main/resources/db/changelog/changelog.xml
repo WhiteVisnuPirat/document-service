@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="001_create_documents_table" author="system">
+        <createTable tableName="documents">
+            <column name="id" type="bigint" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="unique_number" type="varchar(50)">
+                <constraints unique="true" nullable="false"/>
+            </column>
+            <column name="author" type="varchar(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="title" type="varchar(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="status" type="varchar(20)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_at" type="timestamp"/>
+            <column name="updated_at" type="timestamp"/>
+            <column name="version" type="bigint" defaultValueNumeric="0"/>
+        </createTable>
+
+        <createIndex tableName="documents" indexName="idx_documents_status">
+            <column name="status"/>
+        </createIndex>
+
+        <createIndex tableName="documents" indexName="idx_documents_author">
+            <column name="author"/>
+        </createIndex>
+
+        <createIndex tableName="documents" indexName="idx_documents_created_at">
+            <column name="created_at"/>
+        </createIndex>
+    </changeSet>
+
+    <changeSet id="002_create_history_table" author="system">
+        <createTable tableName="history">
+            <column name="id" type="bigint" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="document_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+            <column name="action" type="varchar(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="initiator" type="varchar(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="comment" type="varchar(1000)"/>
+            <column name="timestamp" type="timestamp">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <addForeignKeyConstraint
+                baseTableName="history"
+                baseColumnNames="document_id"
+                constraintName="fk_history_document"
+                referencedTableName="documents"
+                referencedColumnNames="id"/>
+
+        <createIndex tableName="history" indexName="idx_history_document_id">
+            <column name="document_id"/>
+        </createIndex>
+
+        <createIndex tableName="history" indexName="idx_history_timestamp">
+            <column name="timestamp"/>
+        </createIndex>
+    </changeSet>
+
+    <changeSet id="003_create_registry_table" author="system">
+        <createTable tableName="registry">
+            <column name="id" type="bigint" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="document_id" type="bigint">
+                <constraints unique="true" nullable="false"/>
+            </column>
+            <column name="approved_by" type="varchar(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="approved_at" type="timestamp">
+                <constraints nullable="false"/>
+            </column>
+            <column name="registry_number" type="varchar(100)">
+                <constraints unique="true" nullable="false"/>
+            </column>
+        </createTable>
+
+        <addForeignKeyConstraint
+                baseTableName="registry"
+                baseColumnNames="document_id"
+                constraintName="fk_registry_document"
+                referencedTableName="documents"
+                referencedColumnNames="id"/>
+
+        <createIndex tableName="registry" indexName="idx_registry_document_id">
+            <column name="document_id"/>
+        </createIndex>
+
+        <createIndex tableName="registry" indexName="idx_registry_approved_at">
+            <column name="approved_at"/>
+        </createIndex>
+    </changeSet>
+
+</databaseChangeLog>
